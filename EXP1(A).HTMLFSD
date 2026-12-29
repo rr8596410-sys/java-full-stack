@@ -1,0 +1,18 @@
+<!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Link JavaScript Example</title> 
+</head> 
+<body> 
+<h1>Hello from HTML</h1> 
+<center><h1>SVPCET COLLEGE</h1></center> 
+<center><h1>Where are CSE-AI Students </h1></center> 
+<!-- Link to external JavaScript file --> 
+<script src="script.js"></script> 
+</body> 
+</html> 
+scripting.js 
+console.log("Hello from JavaScript!"); 
+alert("JavaScript is successfully linked!"); 
+Output:

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Color Types</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        /* Color Name */
+        .color-name {
+            color: red;
+        }
+
+        /* HEX */
+        .hex {
+            color: #00ff00;
+        }
+
+        /* RGB */
+        .rgb {
+            color: rgb(0, 0, 255);
+        }
+
+        /* RGBA */
+        .rgba {
+            color: rgba(255, 0, 0, 0.5);
+        }
+
+        /* HSL */
+        .hsl {
+            color: hsl(300, 100%, 50%);
+        }
+
+        /* HSLA */
+        .hsla {
+            color: hsla(200, 100%, 50%, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Different CSS Colour Formats</h2>
+
+    <p class="color-name">This is Color Name (Red)</p>
+    <p class="hex">This is HEX Color (#00ff00)</p>
+    <p class="rgb">This is RGB Color (Blue)</p>
+    <p class="rgba">This is RGBA Color (Transparent Red)</p>
+    <p class="hsl">This is HSL Color</p>
+    <p class="hsla">This is HSLA Color</p>
+
+</body>
+</html>

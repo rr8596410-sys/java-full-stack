@@ -1,0 +1,15 @@
+styles1.css 
+ /* Simple Selectors */ h1 {     color: blue; 
+} #unique {     background-color: yellow;     padding: 10px; 
+} .highlight {     color: red;     font-weight: bold; 
+} h1, h2, p {     font-family: Arial, sans-serif; } 
+* {     margin: 0;     padding: 0; } 
+ /* Combinator Selectors */ .container p {     color: green; 
+} /* Descendant */ .parent > p {     color: purple;     font-weight: bold; 
+} /* Child */ h1 + p {     font-style: italic; } /* Adjacent Sibling */ 
+h1 ~ p {     text-decoration: underline; } /* General Sibling */  
+/* Pseudo-class Selectors */ .btn:hover {     background-color: orange;     color: white; 
+} input:focus {     border: 2px solid blue; } 
+ul li:first-child {     color: red; } ul li:last-child { 
+    color: green; }   
+ 

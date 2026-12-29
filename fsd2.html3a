@@ -1,0 +1,13 @@
+import React, { useState } from "react"; 
+function App() { 
+const [count, setCount] = useState(0); // count = state 
+variable, 0 = initial value 
+return ( 
+<div> 
+<p><h2>Count: {count}</h2></p> 
+<button onClick={() => setCount(count + 
+1)}>Increase</button> 
+</div> 
+); 
+} 
+export default App;

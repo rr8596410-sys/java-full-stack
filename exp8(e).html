@@ -1,0 +1,32 @@
+
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Armstrong Number Checker</title> 
+</head> 
+<body> 
+<h2>Check if a Number is an Armstrong Number</h2> 
+<input type="number" id="inputNumber" placeholder="Enter a number" /> 
+<button onclick="checkArmstrong()">Check</button> 
+<p id="result"></p> 
+<script> 
+function checkArmstrong() { 
+const num = document.getElementById("inputNumber").value; 
+const originalNumber = parseInt(num); 
+let sum = 0; 
+// Split digits and cube each one 
+for (let i = 0; i < num.length; i++) { 
+const digit = parseInt(num[i]); 
+sum += Math.pow(digit, 3);  // Cube each digit 
+} 
+// Show result 
+const result = document.getElementById("result"); 
+if (sum === originalNumber) { 
+result.textContent = `${originalNumber} is an Armstrong number.`; 
+} else { 
+result.textContent = `${originalNumber} is NOT an Armstrong number.`; 
+} 
+} 
+</script> 
+</body> 
+</html> 

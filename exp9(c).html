@@ -1,0 +1,68 @@
+ 
+<html> 
+<head> 
+<title>Registration Form Validation</title> 
+<style> 
+input { margin-bottom: 10px; display: block; } 
+.error { color: red; } 
+</style> 
+</head> 
+<body> 
+<h2>Registration Form</h2> 
+<form id="registrationForm" onsubmit="return validateForm()"> 
+<label>Name:</label> 
+    <input type="text" id="name" /><br><br> 
+    <span id="nameError" class="error"></span><br> 
+ 
+    <label>Mobile:</label> 
+    <input type="text" id="mobile" /><br><br> 
+    <span id="mobileError" class="error"></span><br> 
+ 
+    <label>Email:</label> 
+    <input type="text" id="email" /><br><br> 
+    <span id="emailError" class="error"></span> 
+ 
+    <button type="submit">Register</button> 
+  </form> 
+ 
+  <script> 
+    function validateForm() { 
+      let isValid = true; 
+ 
+      // Name validation 
+      const name = document.getElementById("name").value; 
+      const namePattern = /^[A-Za-z][A-Za-z0-9]{5,}$/; 
+      if (!namePattern.test(name)) { 
+        document.getElementById("nameError").innerText = "Name must start with a letter, be 
+alphanumeric, and at least 6 characters."; 
+        isValid = false; 
+      } else { 
+        document.getElementById("nameError").innerText = ""; 
+      } 
+ 
+      // Mobile validation 
+      const mobile = document.getElementById("mobile").value; 
+      const mobilePattern = /^\d{10}$/; 
+      if (!mobilePattern.test(mobile)) { 
+        document.getElementById("mobileError").innerText = "Mobile must be exactly 10 digits."; 
+        isValid = false; 
+      } else { 
+        document.getElementById("mobileError").innerText = ""; 
+      } 
+ 
+      // Email validation 
+      const email = document.getElementById("email").value; 
+      const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/; 
+      if (!emailPattern.test(email)) { 
+        document.getElementById("emailError").innerText = "Email must be in a valid format (e.g. 
+name@example.com)."; 
+        isValid = false; 
+      } else { 
+        document.getElementById("emailError").innerText = ""; 
+      } 
+ 
+      return isValid; // Prevent form submission if false 
+    } 
+</script> 
+</body> 
+</html> 

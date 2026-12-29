@@ -1,0 +1,86 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>JavaScript Pre-defined and User-defined Objects</title> 
+</head> 
+<body> 
+<h1 id="heading">JavaScript Object Demo</h1> 
+<p id="output"></p> 
+<script> 
+// a. Document Object 
+document.bgColor = "#f0f8ff"; 
+document.title = "JS Object Demo - Document Object"; 
+document.getElementById("heading").innerText = "JavaScript Object Demonstration"; 
+document.write("<p><strong>a. Document object:</strong> Title and background changed using 
+document object.</p>"); 
+// b. Window Object 
+alert("b. Window object: This is an alert box using window.alert()"); 
+console.log("Window Width:", window.innerWidth); 
+console.log("Window Height:", window.innerHeight); 
+    if (confirm("Do you want to continue the demo?")) { 
+      alert("Great! Let's continue..."); 
+    } else { 
+      alert("Okay, you can reload to start again."); 
+    } 
+ 
+    // c. Array Object 
+    let fruits = ["Apple", "Banana", "Mango"]; 
+    fruits.push("Orange"); 
+    fruits.pop(); 
+    let sortedFruits = fruits.sort(); 
+ 
+    document.write("<p><strong>c. Array object:</strong> " + sortedFruits.join(", ") + "</p>"); 
+ 
+    // d. Math Object 
+    let pi = Math.PI; 
+    let randomNum = Math.random(); 
+    let rounded = Math.round(4.6); 
+    let floorVal = Math.floor(4.9); 
+    let ceilVal = Math.ceil(4.1); 
+    let sqrtVal = Math.sqrt(25); 
+    let powVal = Math.pow(2, 3); 
+ 
+    document.write("<p><strong>d. Math object:</strong><br>" + 
+      "PI = " + pi + "<br>" + 
+      "Random = " + randomNum.toFixed(2) + "<br>" + 
+      "Round 4.6 = " + rounded + "<br>" + 
+      "Floor 4.9 = " + floorVal + "<br>" + 
+      "Ceil 4.1 = " + ceilVal + "<br>" + 
+      "Sqrt(25) = " + sqrtVal + "<br>" + 
+      "2^3 = " + powVal + "</p>"); 
+ 
+    // e. String Object 
+    let str = "JavaScript Programming"; 
+    let upper = str.toUpperCase(); 
+    let lower = str.toLowerCase(); 
+    let index = str.indexOf("Script"); 
+    let subStr = str.substring(0, 10); 
+ 
+    document.write("<p><strong>e. String object:</strong><br>" + 
+      "Original = " + str + "<br>" + 
+      "Uppercase = " + upper + "<br>" + 
+      "Lowercase = " + lower + "<br>" + 
+      "Index of 'Script' = " + index + "<br>" + 
+      "Substring(0,10) = " + subStr + "</p>"); 
+ 
+    // f. RegExp Object 
+    let pattern = /[a-z]+/g; 
+    let testStr = "JS123abc456"; 
+    let result = testStr.match(pattern); 
+    let isOnlyDigits = /^[0-9]+$/.test("12345"); 
+ 
+document.write("<p><strong>f. RegExp object:</strong><br>" + 
+"Matches in 'JS123abc456' = " + result + "<br>" + 
+"'12345' is numeric = " + isOnlyDigits + "</p>"); 
+// g. Date Object 
+let currentDate = new Date(); 
+let newDate = new Date("2025-12-25"); 
+document.write("<p><strong>g. Date object:</strong><br>" + 
+"Current Date = " + currentDate.toString() + "<br>" + 
+"Year = " + currentDate.getFullYear() + "<br>" + 
+"Month = " + (currentDate.getMonth() + 1) + "<br>" + 
+"Day = " + currentDate.getDate() + "<br>" + 
+"Custom Date = " + newDate.toDateString() + "</p>"); 
+</script> 
+</body> 
+</html> 

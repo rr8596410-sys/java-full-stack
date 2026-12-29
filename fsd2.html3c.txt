@@ -1,0 +1,19 @@
+import React from "react"; 
+import ReactDOM from "react-dom/client"; 
+function Child(props) 
+{ 
+return <p>Message from parent: {props.message}</p>; 
+} 
+function Parent() 
+{ 
+const greeting = "Hello from Parent Component!"; 
+return ( 
+<div> 
+<h1>Parent Component</h1> 
+<Child message={greeting} /> 
+</div> 
+); 
+} 
+const root = ReactDOM.createRoot(document.getElementById("root")); 
+root.render(<Parent />); 
+Output: 

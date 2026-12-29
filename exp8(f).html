@@ -1,0 +1,43 @@
+
+<!DOCTYPE html> 
+<html> 
+<head> 
+<title>Denomination Calculator</title> 
+</head> 
+<body> 
+<h2>Denomination Breakdown</h2> 
+<button onclick="getDenominations()">Enter Amount</button> 
+<pre id="output"></pre> 
+<script> 
+function getDenominations() { 
+let amount = prompt("Enter the amount in Rs:"); 
+let output = ""; 
+let denominations = [100, 50, 20, 10, 5, 2, 1]; 
+let counts = [0, 0, 0, 0, 0, 0, 0]; // same size as denominations 
+// Convert string input to number using simple logic 
+let num = 0; 
+for (let i = 0; i < amount.length; i++) { 
+let digit = amount.charCodeAt(i) - 48; 
+if (digit >= 0 && digit <= 9) { 
+num = num * 10 + digit; 
+} 
+} 
+// Calculate denomination counts 
+for (let i = 0; i < denominations.length; i++) { 
+while (num >= denominations[i]) { 
+counts[i]++; 
+num = num - denominations[i]; 
+} 
+} 
+// Display result 
+output += "Denomination breakdown:\n"; 
+for (let i = 0; i < denominations.length; i++) { 
+if (counts[i] > 0) { 
+output += counts[i] + " - " + denominations[i] + "'s\n"; 
+} 
+} 
+document.getElementById("output").textContent = output; 
+} 
+</script> 
+</body> 
+</html> 

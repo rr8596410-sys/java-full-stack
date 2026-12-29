@@ -1,0 +1,86 @@
+<html> 
+<head> 
+<title>Number Operations</title> 
+</head> 
+<body> 
+<input type="number" id="numberInput" placeholder="Enter a number"> 
+<button onclick="calculate()">Calculate</button> 
+<div id="results"></div> 
+<script> 
+function factorial(n) { 
+if (n === 0) { 
+return 1; 
+} 
+return n * factorial(n - 1); 
+} 
+ 
+function fibonacci(n) { 
+  if (n < 2) { 
+    return n; 
+  } 
+  return fibonacci(n - 1) + fibonacci(n - 2); 
+} 
+ 
+function isPrime(num) { 
+  if (num <= 1) { 
+    return false; 
+  } 
+  if (num <= 3) { 
+    return true; 
+  } 
+  if (num % 2 === 0 || num % 3 === 0) { 
+    return false; 
+  } 
+  for (let i = 5; i * i <= num; i += 6) { 
+    if (num % i === 0 || num % (i + 2) === 0) { 
+      return false; 
+    } 
+  } 
+  return true; 
+} 
+ 
+function findPrimes(n) { 
+  const primes = []; 
+  for (let i = 2; i <= n; i++) { 
+    if (isPrime(i)) { 
+      primes.push(i); 
+    } 
+  } 
+  return primes; 
+} 
+ 
+function isPalindrome(num) { 
+  const str = num.toString(); 
+  const reversedStr = str.split('').reverse().join(''); 
+  return str === reversedStr; 
+} 
+ 
+function calculate() { 
+  const num = parseInt(document.getElementById('numberInput').value); 
+ 
+  if (isNaN(num)) { 
+    document.getElementById('results').innerHTML = "Please enter a valid number."; 
+    return; 
+  } 
+ 
+  const resultsDiv = document.getElementById('results'); 
+resultsDiv.innerHTML = ""; 
+resultsDiv.innerHTML += `<div>Factorial of ${num}: ${factorial(num)}</div>`; 
+const fibonacciSeries = []; 
+for (let i = 0; i < num; i++) { 
+fibonacciSeries.push(fibonacci(i)); 
+} 
+resultsDiv.innerHTML += `<div>Fibonacci Series up to ${num}: ${fibonacciSeries.join(', 
+')}</div>`; 
+const primeNumbers = findPrimes(num); 
+resultsDiv.innerHTML += `<div>Prime numbers up to ${num}: ${primeNumbers.join(', 
+')}</div>`; 
+if (isPalindrome(num)) { 
+resultsDiv.innerHTML += `<div>${num} is a palindrome.</div>`; 
+} else { 
+resultsDiv.innerHTML += `<div>${num} is not a palindrome.</div>`; 
+} 
+} 
+</script> 
+</body> 
+</html> 

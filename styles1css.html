@@ -1,0 +1,40 @@
+ /* Simple Selectors */ h1 {     color: blue; 
+} #unique {     background-color: yellow;     padding: 10px; 
+} .highlight {     color: red;     font-weight: bold; 
+} h1, h2, p {     font-family: Arial, sans-serif; } 
+* {     margin: 0;     padding: 0; } 
+ /* Combinator Selectors */ .container p {     color: green; 
+} /* Descendant */ .parent > p {     color: purple;     font-weight: bold; 
+} /* Child */ h1 + p {     font-style: italic; } /* Adjacent Sibling */ 
+h1 ~ p {     text-decoration: underline; } /* General Sibling */  
+/* Pseudo-class Selectors */ .btn:hover {     background-color: orange;     color: white; 
+} input:focus {     border: 2px solid blue; } 
+ul li:first-child {     color: red; } ul li:last-child { 
+    color: green; }   
+ 
+ul li:nth-child(2) { 
+font-weight: bold; 
+} 
+/* Pseudo-element Selectors */ 
+.styled-text::first-letter { 
+font-size: 2em; 
+color: brown; 
+} .styled-text::before { 
+content: "👉 "; 
+} .styled-text::after { 
+content: " 🎉"; 
+} 
+::selection { 
+background-color: yellow; 
+color: black; 
+} 
+/* Attribute Selectors */ 
+input[title] { 
+border: 2px solid pink; 
+} 
+[class^="btn"] { 
+padding: 10px; 
+border-radius: 5px; 
+} 
+[class$="alert"] { 
+background-color: red;

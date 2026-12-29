@@ -1,0 +1,35 @@
+<html> 
+<head> 
+<title>Voter Eligibility Check</title> 
+<script> 
+function checkVoter() { 
+let name = prompt("Enter your name:"); 
+let age = prompt("Enter your age:"); 
+if (name && age) { 
+age = parseInt(age); // Convert age to number 
+let eligibility = (age >= 18) ? "Eligible to Vote" : "Not Eligible to Vote"; 
+document.getElementById("voterName").textContent = name; 
+document.getElementById("voterAge").textContent = age; 
+document.getElementById("voterEligibility").textContent = eligibility; 
+document.getElementById("voterTable").style.display = "table"; 
+}  
+} 
+</script> 
+</head> 
+<body> 
+<center> <h2>Voter Eligibility Check</h2> 
+<button onclick="checkVoter()">Enter Voter Details</button> 
+<table border="2"id="voterTable" style="display: none;"> 
+<tr> 
+<th>Name</th> 
+<th>Age</th> 
+<th>Eligibility</th> 
+</tr> 
+<tr> 
+<td id="voterName"></td> 
+<td id="voterAge"></td> 
+<td id="voterEligibility"></td> 
+</tr> 
+</table></center>  
+</body> 
+</html> 

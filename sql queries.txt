@@ -1,0 +1,268 @@
+-- SELECT * FROM students;
+-- CREATE DATABASE collegeDB;
+-- use collegeDB;
+ -- CREATE TABLE collegeDB(
+--  roll_no int PRIMARY KEY,
+--  name VARCHAR(50) NOT NULL,
+--  age INT(30),
+--  marks INT (40)
+--  );
+-- desc collegeDB;
+-- INSERT INTO  collegeDB(roll_no,name,age,marks)VALUES
+-- (105,'Raji',19,99),
+-- (102,'Aishu',20,98),
+-- (103,'Nandhu',21,95),
+-- (104,'Gayathri',22,93);
+-- select * from collegeDB;
+-- select name,marks from collegeDB;
+-- CREATE DATABASE HOUSENO;
+ -- use HOUSENO;
+ -- CREATE TABLE HOUSENO(
+--  house_number INT,
+--  name VARCHAR(60),
+--  pincode VARCHAR(80)
+--  );
+-- desc HOUSENO;
+-- UPDATE collegeDB SET marks=91
+-- WHERE roll_no=102;
+-- INSERT INTO HOUSENO(house_number,name,pincode) VALUES
+-- (7/226-2,'Geetha',55),
+-- (7/226-3,'Shanthi',99);
+-- select * from HOUSENO;
+-- use collegeDB;
+-- select * from collegeDB;
+-- UPDATE collegeDB SET marks=91
+--  WHERE roll_no=103;
+select *from collegeDB;
+-- ALTER TABLE collegeDB
+-- add email VARCHAR(100);
+-- select * from collegeDB;
+set sql_safe_updates=0;
+DELETE FROM students
+WHERE roll_no = 103;
+set sql_safe_updates=1;
+select * from students;
+ALTER TABLE students
+ADD email VARCHAR(100);
+select * from students;
+ALTER TABLE collegeDB
+-- MODIFY name VARCHAR(100);
+-- desc collegeDB;
+-- ALTER TABLE collegeDB
+-- RENAME COLUMN name to student_name;
+-- desc collegeDB;
+ALTER TABLE collegeDB
+DROP COLUMN email;
+-- TRUNCATE TABLE student;
+-- DROP DATABASE collegeDB;
+
+
+
+
+
+
+CREATE DATABASE CompanyDB;
+-- use CompanyDB;
+-- CREATE TABLE Employee( 
+-- employee_id INT PRIMARY KEY,
+-- name VARCHAR(50),
+-- age INT,
+-- salary DECIMAL(10,2),
+-- department VARCHAR(50)
+-- );
+-- INSERT INTO Employee VALUES
+-- (101,'Raji',19,35000,'MATHS'),
+-- (102,'Prema',22,33000,'DBMS'),
+-- (103,'Mounika',18,36000,'fsd'),
+-- (104,'Jyoshna',21,32000,'AI'),
+-- (105,'Bavya',17,39000,'Java');
+-- select * from Employee;
+-- UPDATE Employee SET salary=45000
+-- WHERE employee_id=101;
+-- SELECT * FROM Employee;
+-- ALTER TABLE Employee
+-- ADD email VARCHAR(100);
+-- use CompanyDB;
+-- DELETE FROM Employee
+-- WHERE employee_id=104;
+-- SELECT * FROM Employee;
+
+
+
+
+
+-- CREATE DATABASE PersonalDB;
+-- CREATE TABLE Person(
+-- person_id INT PRIMARY KEY,
+-- name VARCHAR(100)
+-- );
+-- CREATE TABLE Passport(
+-- passport_id INT PRIMARY KEY,
+-- passport_number VARCHAR(100),
+-- person_id INT UNIQUE,
+-- FOREIGN KEY (person_id)
+-- REFERENCES Person(person_id)
+-- );
+-- INSERT INTO Person
+-- VALUES
+-- (1,'Raji'),
+-- (2,'Kiran');
+-- INSERT INTO Passport
+-- VALUES
+-- (101,'IND12345',1),
+-- (102,'IND67890',2);
+-- select * from Passport;
+
+
+
+-- SELECT e.emp_id, e.emp_name, e.salary, d.dept_name
+-- FROM Employee e
+-- JOIN Department d
+-- ON e.dept_id = d.dept_id;
+-- CREATE DATABASE STUDENT;
+-- USE STUDENT;
+-- CREATE TABLE Student(
+-- student_id INT,
+-- name VARCHAR(20) NOT NULL,
+-- age int);
+-- INSERT INTO Student
+-- VALUES(101,'Prema',22);
+-- INSERT INTO Student
+-- VALUES(102,'Praneeth',28);
+SELECT * from STUDENT;
+
+
+
+CREATE TABLE Student(
+student_id INT,
+name VARCHAR(30),
+email VARCHAR (102)UNIQUE
+);
+INSERT INTO student
+VALUES(101,'Prema','prema@gmail.com');
+INSERT INTO student
+VALUES(102,'Praneeth','prema@gmail.com');
+
+
+
+
+CREATE TABLE Employee(
+emp_id INT PRIMARY KEY,
+emp_name VARCHAR(23),
+city VARCHAR(70)DEFAULT 'BANGLORE'
+);
+INSERT INTO Employee
+(emp_id,emp_name)
+VALUES
+(101,'RAJI');
+
+
+
+
+-- CREATE DATABASE COMPANY_DB;
+-- use COMPANY_DB;
+-- CREATE TABLE Department (
+-- dept_id INT PRIMARY KEY,
+-- dept_name VARCHAR(50),
+-- location VARCHAR(60)
+-- );
+-- INSERT INTO Department VALUES
+-- (1, 'IT','BANGLORE'),
+-- (2,'HR','HYDERABAD'),
+-- (3,'Finance','CHENNAI'),
+-- (4,'Marketing','MUMBAI'),
+-- (5,'SALES','DELHI');
+-- CREATE TABLE Employee (
+-- emp_id INT PRIMARY KEY,
+-- emp_name VARCHAR(50),
+-- salary DECIMAL(38,2),
+-- age INT,
+-- dept_id INT,
+-- manager_id INT,
+-- city VARCHAR(40),
+-- FOREIGN KEY (dept_id) REFERENCES Department(dept_id)
+-- );
+-- INSERT INTO Employee VALUES
+-- (101,'Prema',35000,25,1,NULL,'BANGLORE'),
+-- (102,'Praneeth',36000,22,1,101,'BANGLORE'),
+-- (103,'Raji',37000,19,2,102,'CHENNAI'),
+-- (104,'Aishu',38000,20,3,103,'HYDERABAD'),
+-- (105,'Kiran',39000,21,2,NULL,'HYDERABAD'),
+-- (106,'Nandhu',40000,23,3,105,'DELHI'),
+-- (107,'Gayi',41000,11,4,106,'MUMBAI'),
+-- (108,'Jyo',31000,27,1,107,'MUMBAI'),
+-- (109,'Bavya',45000,15,5,NULL,'CHENNAI'),
+-- (110,'Manju',36000,12,5,109,'MUMBAI');
+SELECT dept_id, COUNT(*) AS total_employees
+FROM employee
+GROUP BY dept_id;
+SELECT dept_id, COUNT(*) AS total_employees
+FROM employee
+GROUP BY dept_id
+HAVING COUNT(*)>2;
+SELECT *
+FROM employee
+ORDER BY salary DESC;
+
+FROM employee
+--  ORDER BY salary ASC;
+-- SELECT DISTINCT city 
+-- FROM Employee;
+-- SELECT emp_name salary,
+-- CASE
+-- WHEN salary >=37000 THEN 'HIGH SALARY'
+-- WHEN salary <=36000 THEN 'MEDIUM SALARY'
+-- ELSE 'LOW SALARY'
+-- END AS salary_category
+-- FROM Employee;
+SELECT emp_name, salary
+FROM Employee
+ORDER BY salary DESC
+LIMIT 3;
+
+SELECT
+COUNT(*) AS total_employees,
+SUM(salary) AS total_salary,
+AVG(salary) AS average_salary,
+MAX(salary) AS highest_salary,
+MIN(salary) AS lowest_salary
+FROM Employee
+SELECT 
+emp_name,
+salary,
+ROW_NUMBER() OVER (ORDER BY salary DESC) AS row_num
+FROM Employee
+
+SELECT 
+emp_name,
+salary,
+RANK() OVER (ORDER BY salary ASC) AS salary_rank
+FROM Employee;
+
+SELECT
+ emp_name,
+ dept_id,
+ salary,
+ RANK() OVER(
+ PARTITION BY dept_id
+ ORDER BY salary DESC
+ ) AS dept_rank
+ FROM Employee;
+-- use COMPANY_DB;
+
+
+SELECT
+e.emp_id,
+e.emp_name,
+d.dept_name
+
+FROM Employee e
+INNER JOIN Department d
+ON e.dept_id=d.dept_id;
+
+SELECT 
+e.emp_name,
+d.dept_name
+FROM Employee e
+LEFT JOIN Department d
+ON e.dept_id=d.dept_id;
